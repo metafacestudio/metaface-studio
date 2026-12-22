@@ -12,6 +12,6 @@ Preview locally: `python -m http.server 8420 --directory website`, then open htt
   result for that photo (`tools/render_turntable.py`).
 
 ## Releasing a new version
-After uploading a new installer to Polar, change `version` (and `notes`, one sentence) in `version.json` and
+After uploading a new installer to Gumroad, change `version` (and `notes`, one sentence) in `version.json` and
 publish the site. Installed apps show the notice within a day. The address is sealed into the app
 (`update_url` in `backend/metahead/license_config.json`), so keep the site at that address.

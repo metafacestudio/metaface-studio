@@ -267,3 +267,6 @@ td { color: var(--muted); font-variant-numeric: tabular-nums; }
 .legal h1 { font-size: 2.2rem; margin: 28px 0 8px; }
 .legal h2 { font-size: 1.15rem; margin: 32px 0 6px; }
 .legal p { max-width: 68ch; }
+
+/* not for sale yet: looks like a button, is plain text */
+.btn.soon, .btn.soon:hover { opacity: .6; cursor: default; transform: none; }
