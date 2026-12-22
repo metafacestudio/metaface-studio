@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MetaFace Studio: a MetaHuman head from one photo</title>
+  <meta name="description" content="MetaFace Studio turns one portrait photo into a head with exact MetaHuman topology and a photo texture, on your own Windows PC, and sends it into Unreal Engine. $25, one-time.">
+  <meta name="theme-color" content="#0b0d12">
+  <meta property="og:title" content="MetaFace Studio">
+  <meta property="og:description" content="One photo in. A MetaHuman head out, on your own PC, straight into Unreal Engine.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://metafacestudio.github.io/metaface-studio/">
+  <meta property="og:image" content="https://metafacestudio.github.io/metaface-studio/assets/head-poster.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://metafacestudio.github.io/metaface-studio/">
+  <link rel="icon" type="image/png" href="assets/icon-256.png">
+  <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top" aria-label="MetaFace Studio home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12.5 2.5c4.4 0 7.5 3.2 7.5 7.6 0 1.6-.4 2.9-1.1 4l1.6 3.2-2.2.6v2.3c0 .9-.7 1.6-1.6 1.6h-2.4v1.7H7.2v-3.4C4.9 18.4 3.5 15.7 3.5 12.3c0-5.6 3.8-9.8 9-9.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.2 9.8c2.4-1.6 6.6-1.9 10.4-.2M5.6 13.6c2.8-1.3 7.2-1.4 10.8.4" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <span>MetaFace <span class="sub">Studio</span></span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#how">How it works</a>
+        <a href="#quality">Quality</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn primary small" href="https://buy.polar.sh/polar_cl_oHXsSPuAaEJgK10mFVC01jsrMM9rJEVLWM8Jq0NdBWH">Buy · $25</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>One photo in.<br>A MetaHuman head out.</h1>
+        <p class="lede">MetaFace Studio builds a head with exact MetaHuman topology and a photo texture on your own PC, then sends it into your Unreal Engine project.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://buy.polar.sh/polar_cl_oHXsSPuAaEJgK10mFVC01jsrMM9rJEVLWM8Jq0NdBWH">Buy MetaFace Studio · $25</a>
+          <a class="btn" href="#how">See how it works</a>
+        </div>
+        <p class="meta">Windows 10 and 11 · one-time purchase · 2 PCs per key</p>
+      </div>
+
+      <figure class="appwin" aria-label="The MetaFace Studio window while it builds a head">
+        <div class="win">
+          <div class="titlebar">
+            <span class="tb-brand">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12.5 2.5c4.4 0 7.5 3.2 7.5 7.6 0 1.6-.4 2.9-1.1 4l1.6 3.2-2.2.6v2.3c0 .9-.7 1.6-1.6 1.6h-2.4v1.7H7.2v-3.4C4.9 18.4 3.5 15.7 3.5 12.3c0-5.6 3.8-9.8 9-9.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              MetaFace <span class="sub">Studio</span>
+            </span>
+            <span class="tb-job">MyHead <span class="tb-state" id="tb-state">Generating</span></span>
+            <span class="ladder" aria-label="Quality levels">
+              <span class="step" id="ladder-a"><b>A</b> Topology</span><span class="step"><b>B</b> Identity</span><span class="step"><b>C</b> MetaHuman</span>
+            </span>
+          </div>
+          <div class="win-body">
+            <aside class="rail" aria-hidden="true">
+              <p class="rail-h">Photos</p>
+              <div class="photo-slot"><img id="thumb" src="assets/portrait.webp" alt=""><span>portrait.jpg</span></div>
+              <p class="rail-h">Steps</p>
+              <ol class="stages" id="stages"></ol>
+            </aside>
+            <div class="stage">
+              <div class="photo-view" id="photo" aria-hidden="true">
+                <img src="assets/portrait.webp" alt="">
+                <svg id="markers" class="markers"></svg>
+                <i class="scan" id="scan"></i>
+              </div>
+              <canvas id="head" aria-hidden="true"></canvas>
+              <img class="final" id="final" src="assets/head-turn.webp" alt="The finished head, turning" width="480" height="540">
+              <div class="caption" aria-live="off">
+                <span class="cap-label" id="cap-label">Starting…</span>
+                <span class="cap-bar"><i id="cap-bar"></i></span>
+                <span class="cap-step" id="cap-step"></span>
+              </div>
+              <p class="fallback" id="fallback" hidden>The live preview needs WebGL, which this browser has turned off.</p>
+            </div>
+          </div>
+        </div>
+        <figcaption>A shortened replay: one portrait, the 478 face markers MetaFace finds on it, the build, and the finished head with its photo texture. In the app a real head takes about 1–5 minutes, depending on your processor.</figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="wrap">
+        <h2>Three moves from a photo to Unreal</h2>
+        <ol class="flow">
+          <li>
+            <h3>Drop a portrait</h3>
+            <p>One front-facing photo is enough. Extra three-quarter angles improve depth and ears. Pick <em>Realistic</em> for a real person or <em>Stylised</em> for cartoon proportions.</p>
+          </li>
+          <li>
+            <h3>Generate and correct</h3>
+            <p>Google's GNM photo engine reconstructs the head on your processor, then MetaFace fits it to MetaHuman topology and bakes 1K, 2K or 4K skin maps: base colour, normal, cavity, roughness, specular and occlusion. Check it as clay, texture, wireframe or topology, compare it with the photo, and fix the likeness with markers, the Identity Geometry Studio and a texture brush.</p>
+          </li>
+          <li>
+            <h3>Send it to Unreal</h3>
+            <p>Export the files, or send the head into any Unreal Engine project you pick. MetaFace can run MetaHuman's Auto-Rig and build the character for you, with a MetaHuman skin of your choice.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="quality" id="quality">
+      <div class="wrap split">
+        <div>
+          <h2>It tells you how far a head got</h2>
+          <p class="body">Every head carries a quality level, and the title bar lights only the levels the validator actually confirmed. No guessing whether a head will work in your project.</p>
+        </div>
+        <dl class="levels">
+          <div><dt><b>A</b> Topology</dt><dd>MetaHuman topology: the vertex order and UVs are identical to a MetaHuman head, so it fits MetaHuman rigs and materials.</dd></div>
+          <div><dt><b>B</b> Identity</dt><dd>Calibrated identity: Unreal's own MetaHuman Auto-Rig produced the facial DNA for this head.</dd></div>
+          <div><dt><b>C</b> MetaHuman</dt><dd>A full MetaHuman character was built in your Unreal Engine, ready to animate.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="private">
+      <div class="wrap split">
+        <h2>Your photos never leave your PC</h2>
+        <div>
+          <p class="body">The photo engine, the fitting and the texture all run on your own computer. MetaFace goes online for three things: to check your licence, to look once a day whether a newer version is out, and, once, to download the Google GNM photo engine (about 3.5 GB). After that it works offline for up to 14 days at a time.</p>
+          <p class="body">The MetaHuman template head comes from your own Unreal Engine install, so MetaFace stays in step with the MetaHuman version you use.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reqs" id="requirements">
+      <div class="wrap">
+        <h2>What you need</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col"></th><th scope="col">Minimum</th><th scope="col">Recommended</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">System</th><td>Windows 10 or 11, 64-bit</td><td>Windows 11, 64-bit</td></tr>
+              <tr><th scope="row">Processor</th><td>4 cores, 8 threads</td><td>8 cores or more</td></tr>
+              <tr><th scope="row">Memory</th><td>16 GB</td><td>32 GB</td></tr>
+              <tr><th scope="row">Graphics</th><td>Any DirectX 11 card</td><td>What Unreal Engine needs</td></tr>
+              <tr><th scope="row">Disk</th><td>6 GB free</td><td>10 GB free on an SSD</td></tr>
+              <tr><th scope="row">Unreal Engine</th><td colspan="2">5.6 or newer, with the free MetaHuman plugin</td></tr>
+              <tr><th scope="row">Internet</th><td colspan="2">For setup, and at least once every 14 days for the licence check</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Python, the photo engine's libraries and everything else ship inside the installer. A head uses about 12 GB of memory while it builds, so close Unreal on a 16 GB PC while you generate.</p>
+      </div>
+    </section>
+
+    <section class="buy" id="buy">
+      <div class="wrap buy-in">
+        <div class="price"><span class="cur">$</span>25</div>
+        <div>
+          <h2>One payment, yours to keep</h2>
+          <ul class="incl">
+            <li>The MetaFace Studio installer for Windows</li>
+            <li>A licence key for 2 PCs; move it by deactivating one</li>
+            <li>No subscription</li>
+          </ul>
+          <a class="btn primary" href="https://buy.polar.sh/polar_cl_oHXsSPuAaEJgK10mFVC01jsrMM9rJEVLWM8Jq0NdBWH">Buy MetaFace Studio · $25</a>
+          <p class="note">Checkout and licence keys by Polar. Your key and download link arrive by e-mail.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <details>
+          <summary>Do I need Unreal Engine?</summary>
+          <p>Yes. MetaFace takes the MetaHuman template head from Unreal Engine 5.6 or newer with the MetaHuman plugin, both free from the Epic Games Launcher. It reads the template once, during setup; sending heads to Unreal needs Unreal, of course.</p>
+        </details>
+        <details>
+          <summary>How long does a head take?</summary>
+          <p>About 1 to 5 minutes, depending on your processor. The 3D reconstruction runs on the CPU, so more cores make it faster; the graphics card is only used to show the head.</p>
+        </details>
+        <details>
+          <summary>Will the head look exactly like the photo?</summary>
+          <p>It gets close, but one photo cannot show the side or the back of a head, and hair and eyes are chosen in Unreal. A sharp front photo in even light with a neutral face works best; one or two photos turned about 40° make it more accurate.</p>
+        </details>
+        <details>
+          <summary>Does it work with stylised or cartoon faces?</summary>
+          <p>Yes. Choose <em>Stylised</em> before you generate: proportions may go beyond the human range and the eyeballs scale with the eyes.</p>
+        </details>
+        <details>
+          <summary>Can I use it on a new PC?</summary>
+          <p>Each key works on 2 PCs at a time. To move it, open Settings on the old PC and choose <em>Deactivate this PC</em>, then enter the key on the new one.</p>
+        </details>
+        <details id="updates">
+          <summary>How do I get updates?</summary>
+          <p>MetaFace Studio shows a notice at the top when a newer version is out. Open your order through the link in your Polar receipt e-mail, download the new installer and run it. Your heads and your licence stay in place.</p>
+        </details>
+        <details>
+          <summary>Windows says "Windows protected your PC" when I run the installer.</summary>
+          <p>That is Windows SmartScreen. It warns about programs from publishers it does not know yet. Run only the installer you got through your Polar receipt. Choose <em>More info</em>, then <em>Run anyway</em>.</p>
+        </details>
+        <details>
+          <summary>Is MetaFace Studio made by Epic Games?</summary>
+          <p>No. MetaFace Studio is an independent tool. It ships no Epic content; it works with the MetaHuman files in your own Unreal Engine install.</p>
+        </details>
+        <p class="note">Anything else? Write to <a href="mailto:metafacestudio@gmail.com">metafacestudio@gmail.com</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>© 2026 MetaFace Studio · <a href="mailto:metafacestudio@gmail.com">metafacestudio@gmail.com</a> · <a href="privacy.html">Privacy</a> · <a href="licence.html">Licence agreement</a></p>
+      <p class="fine">Photo engine: Google GNM (<a href="assets/GNM-LICENSE.txt">Apache 2.0</a>); the head on this page is GNM's average head model. Unreal Engine and MetaHuman are trademarks of Epic Games, Inc. MetaFace Studio is not affiliated with or endorsed by Epic Games. Typeface: Geist (SIL Open Font License).</p>
+    </div>
+  </footer>
+
+  <script>
+    const open = () => { const d = document.querySelector(location.hash || "#none"); if (d && d.tagName === "DETAILS") d.open = true; };
+    addEventListener("hashchange", open); open();
+  </script>
+  <script type="module">
+    import { startHead } from "./assets/head.js";
+    startHead({
+      canvas: document.getElementById("head"),
+      stageList: document.getElementById("stages"),
+      caption: document.getElementById("cap-label"),
+      bar: document.getElementById("cap-bar"),
+      stepText: document.getElementById("cap-step"),
+      ladderA: document.getElementById("ladder-a"),
+      stateText: document.getElementById("tb-state"),
+      photo: document.getElementById("photo"),
+      thumb: document.getElementById("thumb"),
+      markers: document.getElementById("markers"),
+      scanEl: document.getElementById("scan"),
+      finalImg: document.getElementById("final"),
+      onFail: () => { document.getElementById("fallback").hidden = false; },
+    });
+  </script>
+</body>
+</html>
