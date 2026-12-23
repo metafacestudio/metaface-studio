@@ -4,7 +4,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---- hero: real renders of finished heads, 17 angles each ---- */
-const HEADS = [["kofi", "Kofi"], ["walter", "Walter"], ["rocco", "Rocco"], ["nico", "Nico"]];
+const HEADS = [["kofi", "Kofi"], ["zara", "Zara"], ["leela", "Leela"], ["dante", "Dante"]];
 const N = 17, REST = 2;
 const turn = $("#turn"), pic = $("#turn-img"), src = $("#src-img"), label = $("#pager-text"), segs = $$("#views button");
 let head = 0, want = 0, wantView = "color", view = "color", frame = REST, moving = 0, ticket = 0;
@@ -75,6 +75,37 @@ segs.forEach((b) => b.addEventListener("click", () => pick(want, b.dataset.view)
 ready.add(url(0, "color", REST));
 addEventListener("load", () => pick(0, "color").then(() => {
   if (!calm && ticket === 1 && !grab && frame === REST && scrollY < 200) glide(11, REST, 1900);
+}));
+
+/* ---- film and morph clip: play while on screen, until the visitor pauses them ---- */
+const seen = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting: on }) => {
+  if (!on) v.pause(); else if (!v.hold) v.play().catch(() => {});
+}), { threshold: 0.35 });
+$$("video.auto").forEach((v) => {
+  const b = $(".play", v.parentElement);
+  v.hold = calm;                                              // reduced motion: only on request
+  for (const ev of ["play", "pause"]) v.addEventListener(ev, () => {
+    b.classList.toggle("on", !v.paused); b.setAttribute("aria-label", v.paused ? "Play the clip" : "Pause the clip");
+  });
+  b.addEventListener("click", () => { v.hold = !v.paused; if (v.hold) v.pause(); else v.play().catch(() => {}); });
+  seen.observe(v);
+});
+/* the film's cast: a line fills under whoever is on screen; a click jumps to them */
+const reel = $("#reel"), cast = $$("#cast button");
+const part = () => {
+  const t = reel.currentTime;
+  cast.forEach((b) => {
+    const a = +b.dataset.from, z = +b.dataset.to, on = t >= a && t < z;
+    b.setAttribute("aria-current", on);
+    $("i", b).style.transform = `scaleX(${on ? (t - a) / (z - a) : 0})`;
+  });
+  if (!reel.paused) requestAnimationFrame(part);
+};
+for (const ev of ["play", "seeked"]) reel.addEventListener(ev, part);
+cast.forEach((b) => b.addEventListener("click", () => {
+  reel.hold = false;
+  const go = () => { reel.currentTime = +b.dataset.from + 0.02; reel.play().catch(() => {}); };
+  if (reel.readyState) go(); else { reel.addEventListener("loadedmetadata", go, { once: true }); reel.load(); }
 }));
 
 /* ---- six maps on one face: equal slices, the chosen one opens ---- */

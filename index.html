@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MetaFace Studio: a MetaHuman head from one photo</title>
-  <meta name="description" content="MetaFace Studio turns one portrait photo into a head with exact MetaHuman topology and six skin maps, on your own Windows PC, and sends it into Unreal Engine. $25, one-time.">
-  <meta name="theme-color" content="#d3e8fd">
+  <meta name="description" content="MetaFace Studio turns one portrait photo into a head with exact MetaHuman topology and six skin maps, on your own Windows PC, and sends it into Unreal Engine. $45, one-time.">
+  <meta name="theme-color" content="#07090f">
   <meta property="og:title" content="MetaFace Studio">
   <meta property="og:description" content="One photo in. A MetaHuman head with six skin maps out, on your own PC, straight into Unreal Engine.">
   <meta property="og:type" content="website">
@@ -27,13 +27,14 @@
         <span>MetaFace Studio</span>
       </a>
       <nav aria-label="Sections">
+        <a href="#film">In Unreal</a>
         <a href="#maps">Skin maps</a>
         <a href="#heads">Heads</a>
         <a href="#how">How it works</a>
         <a href="#requirements">Requirements</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn small" href="https://metaface2.gumroad.com/l/kaoqlx">Buy for $25</a>
+      <a class="btn small" href="https://metaface2.gumroad.com/l/kaoqlx">Buy for $45</a>
     </div>
   </header>
 
@@ -44,7 +45,7 @@
           <h1>One photo.<br>A digital <span>you.</span></h1>
           <p class="lede">Create a MetaHuman head, with all its skin maps, from a single portrait for Unreal Engine.</p>
           <div class="cta">
-            <a class="btn primary" href="https://metaface2.gumroad.com/l/kaoqlx">Buy for $25</a>
+            <a class="btn primary" href="https://metaface2.gumroad.com/l/kaoqlx">Buy for $45</a>
             <a class="btn" href="#maps">See the six maps</a>
           </div>
           <p class="meta">Windows 10 and 11. One payment, 2 PCs.</p>
@@ -71,21 +72,41 @@
       </div>
     </section>
 
-    <section class="dark" id="maps">
+    <section class="film" id="film">
+      <div class="wrap">
+        <div class="head-row">
+          <h2>Then they come alive in Unreal</h2>
+          <p class="body">Three heads from MetaFace, rigged and built as MetaHumans in Unreal Engine 5.8. The hair, clothes and expressions are MetaHuman's own, and they fit because the topology is the same.</p>
+        </div>
+        <figure class="screen">
+          <video id="reel" class="auto" poster="assets/film/poster.webp" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Zara, Leela and Dante move their faces and turn in Unreal Engine">
+            <source src="assets/film/metaface-unreal.mp4" type="video/mp4">
+          </video>
+          <button class="round play" aria-label="Play the clip"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path class="i-play" d="M4 2.2v13.6L15.5 9z"/><path class="i-pause" d="M3.5 2.5h4v13h-4zM10.5 2.5h4v13h-4z"/></svg></button>
+        </figure>
+        <div class="cast" id="cast" role="group" aria-label="Jump to a character">
+          <button data-from="0.0" data-to="9.933"><img src="assets/heads/zara/unreal.webp" width="48" height="48" alt="">Zara<i></i></button>
+          <button data-from="9.933" data-to="18.867"><img src="assets/heads/leela/unreal.webp" width="48" height="48" alt="">Leela<i></i></button>
+          <button data-from="18.867" data-to="28.3"><img src="assets/heads/dante/unreal.webp" width="48" height="48" alt="">Dante<i></i></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="maps">
       <div class="wrap">
         <div class="head-row">
           <h2>Not just a colour map. All six.</h2>
-          <p class="body">Every head comes with a full set of skin maps, made for that face from the same single photo. Choose one to see it across Walter's head.</p>
+          <p class="body">Every head comes with a full set of skin maps, made for that face from the same single photo. Choose one to see it across Leela's head.</p>
         </div>
         <div class="maps-grid">
           <div>
             <div class="slices" id="slices">
-              <img src="assets/heads/walter/map_base.webp" width="1000" height="1000" alt="One face in six slices, each showing a different skin map" loading="lazy">
-              <img src="assets/heads/walter/map_normal.webp" width="1000" height="1000" alt="" loading="lazy">
-              <img src="assets/heads/walter/map_cavity.webp" width="1000" height="1000" alt="" loading="lazy">
-              <img src="assets/heads/walter/map_roughness.webp" width="1000" height="1000" alt="" loading="lazy">
-              <img src="assets/heads/walter/map_specular.webp" width="1000" height="1000" alt="" loading="lazy">
-              <img src="assets/heads/walter/map_ao.webp" width="1000" height="1000" alt="" loading="lazy">
+              <img src="assets/heads/leela/map_base.webp" width="1000" height="1000" alt="One face in six slices, each showing a different skin map" loading="lazy">
+              <img src="assets/heads/leela/map_normal.webp" width="1000" height="1000" alt="" loading="lazy">
+              <img src="assets/heads/leela/map_cavity.webp" width="1000" height="1000" alt="" loading="lazy">
+              <img src="assets/heads/leela/map_roughness.webp" width="1000" height="1000" alt="" loading="lazy">
+              <img src="assets/heads/leela/map_specular.webp" width="1000" height="1000" alt="" loading="lazy">
+              <img src="assets/heads/leela/map_ao.webp" width="1000" height="1000" alt="" loading="lazy">
               <button tabindex="-1" aria-hidden="true" title="Base color"></button>
               <button tabindex="-1" aria-hidden="true" title="Normal"></button>
               <button tabindex="-1" aria-hidden="true" title="Cavity"></button>
@@ -96,23 +117,23 @@
             <button class="reset" id="maps-reset" hidden>Show all six side by side</button>
           </div>
           <ul class="map-list" id="map-list">
-            <li><button aria-expanded="false"><img src="assets/heads/walter/sheet_base.webp" width="60" height="60" alt="" loading="lazy">Base color<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>The person's own skin, projected from the photo and evened out. What the photo cannot show is filled from the closest MetaHuman skin.</p></div></div></li>
-            <li><button aria-expanded="false"><img src="assets/heads/walter/sheet_normal.webp" width="60" height="60" alt="" loading="lazy">Normal<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>Creases read from the photo, on top of pores from the closest MetaHuman skin. This is what makes wrinkles catch the light.</p></div></div></li>
-            <li><button aria-expanded="false"><img src="assets/heads/walter/sheet_cavity.webp" width="60" height="60" alt="" loading="lazy">Cavity<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>Every pore and fold as a mask: white is open skin, dark is where it folds in.</p></div></div></li>
-            <li><button aria-expanded="false"><img src="assets/heads/walter/sheet_roughness.webp" width="60" height="60" alt="" loading="lazy">Roughness<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>Where skin shines and where it stays matt: lips and T-zone smoother, neck and stubble rougher. Estimated from the regions of the face.</p></div></div></li>
-            <li><button aria-expanded="false"><img src="assets/heads/walter/sheet_specular.webp" width="60" height="60" alt="" loading="lazy">Specular<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>Takes the shine out of pores, folds and shadowed corners, on Unreal's own scale.</p></div></div></li>
-            <li><button aria-expanded="false"><img src="assets/heads/walter/sheet_ao.webp" width="60" height="60" alt="" loading="lazy">Ambient occlusion<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>Soft contact shadow in the nostrils, eye sockets, ears and under the chin, ray traced on this head's own shape.</p></div></div></li>
+            <li><button aria-expanded="false"><img src="assets/heads/leela/sheet_base.webp" width="60" height="60" alt="" loading="lazy">Base color<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>The person's own skin, projected from the photo and evened out. What the photo cannot show is filled from the closest MetaHuman skin.</p></div></div></li>
+            <li><button aria-expanded="false"><img src="assets/heads/leela/sheet_normal.webp" width="60" height="60" alt="" loading="lazy">Normal<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>Creases read from the photo, on top of pores from the closest MetaHuman skin. This is what makes wrinkles catch the light.</p></div></div></li>
+            <li><button aria-expanded="false"><img src="assets/heads/leela/sheet_cavity.webp" width="60" height="60" alt="" loading="lazy">Cavity<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>Every pore and fold as a mask: white is open skin, dark is where it folds in.</p></div></div></li>
+            <li><button aria-expanded="false"><img src="assets/heads/leela/sheet_roughness.webp" width="60" height="60" alt="" loading="lazy">Roughness<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>Where skin shines and where it stays matt: lips and T-zone smoother, neck and stubble rougher. Estimated from the regions of the face.</p></div></div></li>
+            <li><button aria-expanded="false"><img src="assets/heads/leela/sheet_specular.webp" width="60" height="60" alt="" loading="lazy">Specular<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>Takes the shine out of pores, folds and shadowed corners, on Unreal's own scale.</p></div></div></li>
+            <li><button aria-expanded="false"><img src="assets/heads/leela/sheet_ao.webp" width="60" height="60" alt="" loading="lazy">Ambient occlusion<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>Soft contact shadow in the nostrils, eye sockets, ears and under the chin, ray traced on this head's own shape.</p></div></div></li>
           </ul>
         </div>
 
         <div class="compare">
           <div>
-            <h3>What the maps add, with the colour switched off</h3>
-            <p class="body">Same mesh, same light. On the left, the bare shape. On the right, the normal, roughness and specular maps bring in Walter's pores, eyelid folds and crow's feet. Drag to compare.</p>
+            <h3>From bare shape to skin</h3>
+            <p class="body">Same mesh, same light. On the left, the bare shape. On the right, the maps bring in Leela's forehead lines, her crow's feet and the red bindi between her brows. Drag to compare.</p>
           </div>
           <figure class="wipe">
-            <img src="assets/heads/walter/lit_off.webp" width="1250" height="1000" alt="Walter's face in plain grey without maps: smooth" loading="lazy">
-            <img src="assets/heads/walter/lit_on.webp" width="1250" height="1000" alt="The same grey face with the normal, roughness and specular maps: pores and wrinkles catch the light" loading="lazy">
+            <img src="assets/heads/leela/lit_off.webp" width="1250" height="1000" alt="Leela's face in plain grey without maps: smooth" loading="lazy">
+            <img src="assets/heads/leela/lit_on.webp" width="1250" height="1000" alt="The same head with its maps: skin colour, wrinkles and pores" loading="lazy">
             <input type="range" min="0" max="100" value="50" aria-label="Compare the head without and with its maps">
             <i class="bar" aria-hidden="true"></i>
             <span class="l">Shape only</span><span class="r">With the maps</span>
@@ -123,12 +144,12 @@
           <h3>The files you get</h3>
           <p class="body">Six PNG sheets in 1K, 2K or 4K, already laid out for MetaHuman. The head itself comes as FBX and OBJ.</p>
           <div class="sheets">
-            <figure><img src="assets/heads/walter/sheet_base.webp" width="360" height="360" alt="Base color map, laid out flat" loading="lazy"><figcaption>T_Walter_BaseColor.png</figcaption></figure>
-            <figure><img src="assets/heads/walter/sheet_normal.webp" width="360" height="360" alt="Normal map, laid out flat" loading="lazy"><figcaption>T_Walter_Normal.png</figcaption></figure>
-            <figure><img src="assets/heads/walter/sheet_cavity.webp" width="360" height="360" alt="Cavity map, laid out flat" loading="lazy"><figcaption>T_Walter_Cavity.png</figcaption></figure>
-            <figure><img src="assets/heads/walter/sheet_roughness.webp" width="360" height="360" alt="Roughness map, laid out flat" loading="lazy"><figcaption>T_Walter_Roughness.png</figcaption></figure>
-            <figure><img src="assets/heads/walter/sheet_specular.webp" width="360" height="360" alt="Specular map, laid out flat" loading="lazy"><figcaption>T_Walter_Specular.png</figcaption></figure>
-            <figure><img src="assets/heads/walter/sheet_ao.webp" width="360" height="360" alt="Ambient occlusion map, laid out flat" loading="lazy"><figcaption>T_Walter_AO.png</figcaption></figure>
+            <figure><img src="assets/heads/leela/sheet_base.webp" width="360" height="360" alt="Base color map, laid out flat" loading="lazy"><figcaption>T_Leela_BaseColor.png</figcaption></figure>
+            <figure><img src="assets/heads/leela/sheet_normal.webp" width="360" height="360" alt="Normal map, laid out flat" loading="lazy"><figcaption>T_Leela_Normal.png</figcaption></figure>
+            <figure><img src="assets/heads/leela/sheet_cavity.webp" width="360" height="360" alt="Cavity map, laid out flat" loading="lazy"><figcaption>T_Leela_Cavity.png</figcaption></figure>
+            <figure><img src="assets/heads/leela/sheet_roughness.webp" width="360" height="360" alt="Roughness map, laid out flat" loading="lazy"><figcaption>T_Leela_Roughness.png</figcaption></figure>
+            <figure><img src="assets/heads/leela/sheet_specular.webp" width="360" height="360" alt="Specular map, laid out flat" loading="lazy"><figcaption>T_Leela_Specular.png</figcaption></figure>
+            <figure><img src="assets/heads/leela/sheet_ao.webp" width="360" height="360" alt="Ambient occlusion map, laid out flat" loading="lazy"><figcaption>T_Leela_AO.png</figcaption></figure>
           </div>
         </div>
       </div>
@@ -136,35 +157,48 @@
 
     <section class="heads" id="heads">
       <div class="wrap">
-        <div class="head-row">
+        <div class="morph">
+          <div>
+            <h2>Every face, the same 24,049 points</h2>
+            <p class="body">Every head MetaFace makes has the vertices of a MetaHuman, in the same order. That is why one face can flow into the next, and why MetaHuman hair, rigs and animation fit all of them.</p>
+          </div>
+          <figure class="panel">
+            <video class="auto" poster="assets/film/morph.webp" width="960" height="960" muted loop playsinline preload="none" aria-label="Kofi's head turns into Zara's, then Leela's, then Dante's, while a blue mesh sweeps over the face"><source src="assets/film/morph.mp4" type="video/mp4"></video>
+            <button class="round play" aria-label="Play the clip"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path class="i-play" d="M4 2.2v13.6L15.5 9z"/><path class="i-pause" d="M3.5 2.5h4v13h-4zM10.5 2.5h4v13h-4z"/></svg></button>
+          </figure>
+        </div>
+        <div class="head-row three">
           <h2>Three more heads, one photo each</h2>
-          <p class="body">Straight out of the app, with nothing sculpted or painted by hand. Hair and lashes are added in Unreal.</p>
+          <p class="body">The first three pictures are straight out of the app, with nothing sculpted or painted by hand. The last one is the same head as a MetaHuman.</p>
         </div>
         <article class="project">
-          <div class="src"><img src="assets/heads/walter/photo.webp" width="400" height="480" alt="Source photo of Walter" loading="lazy"><h3>Walter</h3><p>Realistic mode. The wrinkles on his face were read from this one picture.</p></div>
-          <div class="row3">
-            <figure><img src="assets/heads/walter/clay_02.webp" width="720" height="720" alt="Walter, clay view" loading="lazy"><figcaption>Shape</figcaption></figure>
-            <figure><img src="assets/heads/walter/mesh_02.webp" width="960" height="960" alt="Walter, wireframe" loading="lazy"><figcaption>MetaHuman topology</figcaption></figure>
-            <figure><img src="assets/heads/walter/color_02.webp" width="960" height="960" alt="Walter, finished head" loading="lazy"><figcaption>With all maps</figcaption></figure>
+          <div class="src"><img src="assets/heads/zara/photo.webp" width="500" height="600" alt="Source photo of Zara" loading="lazy"><h3>Zara</h3><p>Painted symbols and freckles, kept sharp enough to read.</p></div>
+          <div class="row4">
+            <figure><img src="assets/heads/zara/clay_02.webp" width="720" height="720" alt="Zara, clay view" loading="lazy"><figcaption>Shape</figcaption></figure>
+            <figure><img src="assets/heads/zara/mesh_02.webp" width="960" height="960" alt="Zara, wireframe" loading="lazy"><figcaption>MetaHuman topology</figcaption></figure>
+            <figure><img src="assets/heads/zara/color_02.webp" width="960" height="960" alt="Zara, finished head" loading="lazy"><figcaption>With all maps</figcaption></figure>
+            <figure><img src="assets/heads/zara/unreal.webp" width="720" height="720" alt="Zara, as a MetaHuman in Unreal, with hair" loading="lazy"><figcaption>In Unreal, with hair</figcaption></figure>
           </div>
         </article>
         <article class="project">
-          <div class="src"><img src="assets/heads/rocco/photo.webp" width="400" height="480" alt="Source photo of Rocco" loading="lazy"><h3>Rocco</h3><p>Stylised mode. Big ears, long nose, heavy jaw, on the same MetaHuman topology.</p></div>
-          <div class="row3">
-            <figure><img src="assets/heads/rocco/clay_02.webp" width="720" height="720" alt="Rocco, clay view" loading="lazy"><figcaption>Shape</figcaption></figure>
-            <figure><img src="assets/heads/rocco/mesh_02.webp" width="960" height="960" alt="Rocco, wireframe" loading="lazy"><figcaption>MetaHuman topology</figcaption></figure>
-            <figure><img src="assets/heads/rocco/color_02.webp" width="960" height="960" alt="Rocco, finished head" loading="lazy"><figcaption>With all maps</figcaption></figure>
+          <div class="src"><img src="assets/heads/leela/photo.webp" width="500" height="600" alt="Source photo of Leela" loading="lazy"><h3>Leela</h3><p>Every line on her face was read from this one picture.</p></div>
+          <div class="row4">
+            <figure><img src="assets/heads/leela/clay_02.webp" width="720" height="720" alt="Leela, clay view" loading="lazy"><figcaption>Shape</figcaption></figure>
+            <figure><img src="assets/heads/leela/mesh_02.webp" width="960" height="960" alt="Leela, wireframe" loading="lazy"><figcaption>MetaHuman topology</figcaption></figure>
+            <figure><img src="assets/heads/leela/color_02.webp" width="960" height="960" alt="Leela, finished head" loading="lazy"><figcaption>With all maps</figcaption></figure>
+            <figure><img src="assets/heads/leela/unreal.webp" width="720" height="720" alt="Leela, as a MetaHuman in Unreal, with hair" loading="lazy"><figcaption>In Unreal, with hair</figcaption></figure>
           </div>
         </article>
         <article class="project">
-          <div class="src"><img src="assets/heads/nico/photo.webp" width="400" height="480" alt="Source photo of Nico" loading="lazy"><h3>Nico</h3><p>Stylised mode. Clean planes and sharp features stay clean.</p></div>
-          <div class="row3">
-            <figure><img src="assets/heads/nico/clay_02.webp" width="720" height="720" alt="Nico, clay view" loading="lazy"><figcaption>Shape</figcaption></figure>
-            <figure><img src="assets/heads/nico/mesh_02.webp" width="960" height="960" alt="Nico, wireframe" loading="lazy"><figcaption>MetaHuman topology</figcaption></figure>
-            <figure><img src="assets/heads/nico/color_02.webp" width="960" height="960" alt="Nico, finished head" loading="lazy"><figcaption>With all maps</figcaption></figure>
+          <div class="src"><img src="assets/heads/dante/photo.webp" width="500" height="600" alt="Source photo of Dante" loading="lazy"><h3>Dante</h3><p>Face tattoos down to the small lettering.</p></div>
+          <div class="row4">
+            <figure><img src="assets/heads/dante/clay_02.webp" width="720" height="720" alt="Dante, clay view" loading="lazy"><figcaption>Shape</figcaption></figure>
+            <figure><img src="assets/heads/dante/mesh_02.webp" width="960" height="960" alt="Dante, wireframe" loading="lazy"><figcaption>MetaHuman topology</figcaption></figure>
+            <figure><img src="assets/heads/dante/color_02.webp" width="960" height="960" alt="Dante, finished head" loading="lazy"><figcaption>With all maps</figcaption></figure>
+            <figure><img src="assets/heads/dante/unreal.webp" width="720" height="720" alt="Dante, as a MetaHuman in Unreal, with hair" loading="lazy"><figcaption>In Unreal, with hair</figcaption></figure>
           </div>
         </article>
-        <p class="note">All faces on this page are AI-generated characters, not real people. The heads are real exports from MetaFace Studio, rendered in Blender.</p>
+        <p class="note">All faces on this page are AI-generated characters, not real people. The heads are real exports from MetaFace Studio, rendered in Blender, and in Unreal Engine 5.8 for the film and the pictures with hair.</p>
       </div>
     </section>
 
@@ -274,7 +308,7 @@
 
     <section class="buy" id="buy">
       <div class="wrap buy-in">
-        <div class="price"><span class="cur">$</span>25</div>
+        <div class="price"><span class="cur">$</span>45</div>
         <div>
           <h2>One payment, yours to keep</h2>
           <ul class="incl">
