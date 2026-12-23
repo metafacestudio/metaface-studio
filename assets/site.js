@@ -1,0 +1,111 @@
+// MetaFace Studio site: the turning heads, the six-map viewer and the before/after wipe. No libraries.
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---- hero: real renders of finished heads, 17 angles each ---- */
+const HEADS = [["kofi", "Kofi"], ["walter", "Walter"], ["rocco", "Rocco"], ["nico", "Nico"]];
+const N = 17, REST = 2;
+const turn = $("#turn"), pic = $("#turn-img"), src = $("#src-img"), label = $("#pager-text"), segs = $$("#views button");
+let head = 0, want = 0, wantView = "color", view = "color", frame = REST, moving = 0, ticket = 0;
+const url = (h, v, f) => `assets/heads/${HEADS[h][0]}/${v}_${String(f).padStart(2, "0")}.webp`;
+const cache = new Map();
+const load = (u) => {
+  if (!cache.has(u)) cache.set(u, new Promise((ok, no) => {
+    const i = new Image(); i.onload = () => ok(i); i.onerror = () => { cache.delete(u); no(new Error(u)); }; i.src = u;
+  }));
+  return cache.get(u);
+};
+const ready = new Set();
+const show = (f) => {
+  frame = Math.max(0, Math.min(N - 1, Math.round(f)));
+  // an angle that has not arrived yet: use the nearest one that has
+  let best = -1;
+  for (let i = 0; i < N; i++) if (ready.has(url(head, view, i)) && (best < 0 || Math.abs(i - frame) < Math.abs(best - frame))) best = i;
+  if (best >= 0) pic.src = url(head, view, best);
+  const deg = -40 + 5 * frame;
+  turn.setAttribute("aria-valuenow", deg);
+  turn.setAttribute("aria-valuetext", deg === 0 ? "Facing you" : `Turned ${Math.abs(deg)} degrees to the ${deg < 0 ? "left" : "right"}`);
+};
+const get = (h, v, f) => load(url(h, v, f)).then(() => { ready.add(url(h, v, f)); if (h === head && v === view) show(frame); }).catch(() => {});
+const all = (h, v) => Promise.all([...Array(N).keys()].sort((a, b) => Math.abs(a - REST) - Math.abs(b - REST)).map((f) => get(h, v, f)));
+
+async function pick(h, v) {
+  const mine = ++ticket;
+  cancelAnimationFrame(moving);
+  h = want = (h + HEADS.length) % HEADS.length; wantView = v;
+  segs.forEach((b) => { b.setAttribute("aria-pressed", b.dataset.view === v); b.classList.toggle("busy", b.dataset.view === v); });
+  const changed = h !== head;
+  const photo = `assets/heads/${HEADS[h][0]}/photo.webp`;
+  await Promise.all([load(url(h, v, changed ? REST : frame)), load(photo)]).catch(() => {});
+  if (mine !== ticket) return;
+  head = h; view = v;
+  ready.add(url(h, v, changed ? REST : frame));
+  segs.forEach((b) => b.classList.remove("busy"));
+  src.src = photo;
+  src.alt = `The source photo of ${HEADS[h][1]}`;
+  turn.setAttribute("aria-label", `Turn ${HEADS[h][1]}'s head`);
+  label.innerHTML = `${h + 1} / ${HEADS.length} <span class="nm">${HEADS[h][1]}</span>`;
+  show(changed ? REST : frame);
+  await all(h, v);
+}
+const glide = (from, to, ms) => {
+  cancelAnimationFrame(moving);
+  const t0 = performance.now();
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 4);
+    show(from + (to - from) * e);
+    if (k < 1) moving = requestAnimationFrame(step);
+  };
+  moving = requestAnimationFrame(step);
+};
+let grab = null;
+turn.addEventListener("pointerdown", (e) => { cancelAnimationFrame(moving); grab = [e.clientX, frame]; turn.setPointerCapture(e.pointerId); });
+turn.addEventListener("pointermove", (e) => { if (grab) show(grab[1] + (e.clientX - grab[0]) / (turn.clientWidth / 26)); });
+for (const ev of ["pointerup", "pointercancel"]) turn.addEventListener(ev, () => { grab = null; });
+turn.addEventListener("keydown", (e) => {
+  const to = { ArrowLeft: frame - 1, ArrowDown: frame - 1, ArrowRight: frame + 1, ArrowUp: frame + 1, Home: 0, End: N - 1 }[e.key];
+  if (to === undefined) return;
+  e.preventDefault(); cancelAnimationFrame(moving); show(to);
+});
+$("#prev").addEventListener("click", () => pick(want - 1, wantView));
+$("#next").addEventListener("click", () => pick(want + 1, wantView));
+segs.forEach((b) => b.addEventListener("click", () => pick(want, b.dataset.view)));
+// the one opening move: the head turns to face the visitor's side once every angle is here
+ready.add(url(0, "color", REST));
+addEventListener("load", () => pick(0, "color").then(() => {
+  if (!calm && ticket === 1 && !grab && frame === REST && scrollY < 200) glide(11, REST, 1900);
+}));
+
+/* ---- six maps on one face: equal slices, the chosen one opens ---- */
+const slices = $("#slices"), layers = $$("img", slices), hits = $$("button", slices), rows = $$("#map-list li"), reset = $("#maps-reset");
+const K = layers.length, lines = layers.slice(1).map(() => slices.appendChild(document.createElement("i")));
+const L = 13, R = 87;                                         // the face fills this part of the picture's width (%)
+function open(k) {
+  const w = layers.map((_, i) => (k < 0 ? 1 : i === k ? 13 : 1)), sum = w.reduce((a, b) => a + b);
+  let x = L;
+  layers.forEach((im, i) => {
+    const a = i ? x : 0; x += ((R - L) * w[i]) / sum;
+    const b = i === K - 1 ? 100 : x;
+    im.style.clipPath = `inset(0 ${(100 - b).toFixed(2)}% 0 ${a.toFixed(2)}%)`;
+    hits[i].style.left = `${a}%`; hits[i].style.width = `${b - a}%`;
+    if (i) lines[i - 1].style.left = `${a}%`;
+  });
+  rows.forEach((li, i) => { li.classList.toggle("on", i === k); $("button", li).setAttribute("aria-expanded", i === k); });
+  reset.hidden = k < 0;
+}
+let chosen = -1;
+const choose = (k) => { chosen = k === chosen ? -1 : k; open(chosen); };
+hits.forEach((b, i) => b.addEventListener("click", () => choose(i)));
+rows.forEach((li, i) => $("button", li).addEventListener("click", () => choose(i)));
+reset.addEventListener("click", () => { chosen = -1; open(-1); rows[0].querySelector("button").focus({ preventScroll: true }); });
+open(-1);
+
+/* ---- before / after wipe ---- */
+$$(".wipe input").forEach((r) => r.addEventListener("input", () => r.parentElement.style.setProperty("--x", `${r.value}%`)));
+
+/* ---- header turns white once the sky is gone; links into the questions open them ---- */
+const nav = $(".nav");
+new IntersectionObserver(([e]) => nav.classList.toggle("off", !e.isIntersecting), { rootMargin: "-80px 0px 0px" }).observe($(".hero"));
+const openHash = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") d.open = true; };
+addEventListener("hashchange", openHash); openHash();

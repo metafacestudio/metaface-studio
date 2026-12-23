@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MetaFace Studio: a MetaHuman head from one photo</title>
-  <meta name="description" content="MetaFace Studio turns one portrait photo into a head with exact MetaHuman topology and a photo texture, on your own Windows PC, and sends it into Unreal Engine. $25, one-time.">
-  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="MetaFace Studio turns one portrait photo into a head with exact MetaHuman topology and six skin maps, on your own Windows PC, and sends it into Unreal Engine. $25, one-time.">
+  <meta name="theme-color" content="#d3e8fd">
   <meta property="og:title" content="MetaFace Studio">
-  <meta property="og:description" content="One photo in. A MetaHuman head out, on your own PC, straight into Unreal Engine.">
+  <meta property="og:description" content="One photo in. A MetaHuman head with six skin maps out, on your own PC, straight into Unreal Engine.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://metafacestudio.github.io/metaface-studio/">
-  <meta property="og:image" content="https://metafacestudio.github.io/metaface-studio/assets/head-poster.webp">
+  <meta property="og:image" content="https://metafacestudio.github.io/metaface-studio/assets/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://metafacestudio.github.io/metaface-studio/">
   <link rel="icon" type="image/png" href="assets/icon-256.png">
@@ -24,31 +24,153 @@
     <div class="wrap nav-in">
       <a class="brand" href="#top" aria-label="MetaFace Studio home">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12.5 2.5c4.4 0 7.5 3.2 7.5 7.6 0 1.6-.4 2.9-1.1 4l1.6 3.2-2.2.6v2.3c0 .9-.7 1.6-1.6 1.6h-2.4v1.7H7.2v-3.4C4.9 18.4 3.5 15.7 3.5 12.3c0-5.6 3.8-9.8 9-9.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.2 9.8c2.4-1.6 6.6-1.9 10.4-.2M5.6 13.6c2.8-1.3 7.2-1.4 10.8.4" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/></svg>
-        <span>MetaFace <span class="sub">Studio</span></span>
+        <span>MetaFace Studio</span>
       </a>
       <nav aria-label="Sections">
+        <a href="#maps">Skin maps</a>
+        <a href="#heads">Heads</a>
         <a href="#how">How it works</a>
-        <a href="#quality">Quality</a>
         <a href="#requirements">Requirements</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <span class="btn primary small soon">Coming soon</span>
+      <a class="btn small" href="https://metaface2.gumroad.com/l/kaoqlx">Buy for $25</a>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="wrap hero-grid">
-      <div class="hero-text">
-        <h1>One photo in.<br>A MetaHuman head out.</h1>
-        <p class="lede">MetaFace Studio builds a head with exact MetaHuman topology and a photo texture on your own PC, then sends it into your Unreal Engine project.</p>
-        <div class="cta">
-          <span class="btn primary soon">Coming soon · $25</span>
-          <a class="btn" href="#how">See how it works</a>
+      <div class="wrap">
+        <div class="hero-text">
+          <h1>One photo.<br>A digital <span>you.</span></h1>
+          <p class="lede">Create a MetaHuman head, with all its skin maps, from a single portrait for Unreal Engine.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://metaface2.gumroad.com/l/kaoqlx">Buy for $25</a>
+            <a class="btn" href="#maps">See the six maps</a>
+          </div>
+          <p class="meta">Windows 10 and 11. One payment, 2 PCs.</p>
         </div>
-        <p class="meta">Windows 10 and 11 · one-time purchase · 2 PCs per key</p>
+        <div class="turn" id="turn" role="slider" tabindex="0" aria-label="Turn Kofi's head" aria-valuemin="-40" aria-valuemax="40" aria-valuenow="-30">
+          <img id="turn-img" src="assets/heads/kofi/color_02.webp" width="960" height="960" alt="" fetchpriority="high" draggable="false">
+        </div>
+        <figure class="polaroid">
+          <img id="src-img" src="assets/heads/kofi/photo.webp" width="400" height="480" alt="The source photo of Kofi">
+          <figcaption>Source photo</figcaption>
+          <svg class="arrow" viewBox="0 0 86 60" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 57C10 30 38 12 80 11M67 3l14 8-11 12"/></svg>
+        </figure>
+        <div class="hero-bar">
+          <div class="pager">
+            <button class="round" id="prev" aria-label="Previous head"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button>
+            <button class="round" id="next" aria-label="Next head"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+            <p id="pager-text" aria-live="polite">1 / 4 <span class="nm">Kofi</span></p>
+          </div>
+          <div class="seg" id="views" role="group" aria-label="View">
+            <button data-view="color" aria-pressed="true">Render</button>
+            <button data-view="mesh" aria-pressed="false">Mesh</button>
+          </div>
+        </div>
       </div>
+    </section>
 
+    <section class="dark" id="maps">
+      <div class="wrap">
+        <div class="head-row">
+          <h2>Not just a colour map. All six.</h2>
+          <p class="body">Every head comes with a full set of skin maps, made for that face from the same single photo. Choose one to see it across Walter's head.</p>
+        </div>
+        <div class="maps-grid">
+          <div>
+            <div class="slices" id="slices">
+              <img src="assets/heads/walter/map_base.webp" width="1000" height="1000" alt="One face in six slices, each showing a different skin map" loading="lazy">
+              <img src="assets/heads/walter/map_normal.webp" width="1000" height="1000" alt="" loading="lazy">
+              <img src="assets/heads/walter/map_cavity.webp" width="1000" height="1000" alt="" loading="lazy">
+              <img src="assets/heads/walter/map_roughness.webp" width="1000" height="1000" alt="" loading="lazy">
+              <img src="assets/heads/walter/map_specular.webp" width="1000" height="1000" alt="" loading="lazy">
+              <img src="assets/heads/walter/map_ao.webp" width="1000" height="1000" alt="" loading="lazy">
+              <button tabindex="-1" aria-hidden="true" title="Base color"></button>
+              <button tabindex="-1" aria-hidden="true" title="Normal"></button>
+              <button tabindex="-1" aria-hidden="true" title="Cavity"></button>
+              <button tabindex="-1" aria-hidden="true" title="Roughness"></button>
+              <button tabindex="-1" aria-hidden="true" title="Specular"></button>
+              <button tabindex="-1" aria-hidden="true" title="Ambient occlusion"></button>
+            </div>
+            <button class="reset" id="maps-reset" hidden>Show all six side by side</button>
+          </div>
+          <ul class="map-list" id="map-list">
+            <li><button aria-expanded="false"><img src="assets/heads/walter/sheet_base.webp" width="60" height="60" alt="" loading="lazy">Base color<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>The person's own skin, projected from the photo and evened out. What the photo cannot show is filled from the closest MetaHuman skin.</p></div></div></li>
+            <li><button aria-expanded="false"><img src="assets/heads/walter/sheet_normal.webp" width="60" height="60" alt="" loading="lazy">Normal<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>Creases read from the photo, on top of pores from the closest MetaHuman skin. This is what makes wrinkles catch the light.</p></div></div></li>
+            <li><button aria-expanded="false"><img src="assets/heads/walter/sheet_cavity.webp" width="60" height="60" alt="" loading="lazy">Cavity<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>Every pore and fold as a mask: white is open skin, dark is where it folds in.</p></div></div></li>
+            <li><button aria-expanded="false"><img src="assets/heads/walter/sheet_roughness.webp" width="60" height="60" alt="" loading="lazy">Roughness<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>Where skin shines and where it stays matt: lips and T-zone smoother, neck and stubble rougher. Estimated from the regions of the face.</p></div></div></li>
+            <li><button aria-expanded="false"><img src="assets/heads/walter/sheet_specular.webp" width="60" height="60" alt="" loading="lazy">Specular<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>Takes the shine out of pores, folds and shadowed corners, on Unreal's own scale.</p></div></div></li>
+            <li><button aria-expanded="false"><img src="assets/heads/walter/sheet_ao.webp" width="60" height="60" alt="" loading="lazy">Ambient occlusion<span class="plus" aria-hidden="true"></span></button><div class="more"><div><p>Soft contact shadow in the nostrils, eye sockets, ears and under the chin, ray traced on this head's own shape.</p></div></div></li>
+          </ul>
+        </div>
+
+        <div class="compare">
+          <div>
+            <h3>What the maps add, with the colour switched off</h3>
+            <p class="body">Same mesh, same light. On the left, the bare shape. On the right, the normal, roughness and specular maps bring in Walter's pores, eyelid folds and crow's feet. Drag to compare.</p>
+          </div>
+          <figure class="wipe">
+            <img src="assets/heads/walter/lit_off.webp" width="1250" height="1000" alt="Walter's face in plain grey without maps: smooth" loading="lazy">
+            <img src="assets/heads/walter/lit_on.webp" width="1250" height="1000" alt="The same grey face with the normal, roughness and specular maps: pores and wrinkles catch the light" loading="lazy">
+            <input type="range" min="0" max="100" value="50" aria-label="Compare the head without and with its maps">
+            <i class="bar" aria-hidden="true"></i>
+            <span class="l">Shape only</span><span class="r">With the maps</span>
+          </figure>
+        </div>
+
+        <div class="files">
+          <h3>The files you get</h3>
+          <p class="body">Six PNG sheets in 1K, 2K or 4K, already laid out for MetaHuman. The head itself comes as FBX and OBJ.</p>
+          <div class="sheets">
+            <figure><img src="assets/heads/walter/sheet_base.webp" width="360" height="360" alt="Base color map, laid out flat" loading="lazy"><figcaption>T_Walter_BaseColor.png</figcaption></figure>
+            <figure><img src="assets/heads/walter/sheet_normal.webp" width="360" height="360" alt="Normal map, laid out flat" loading="lazy"><figcaption>T_Walter_Normal.png</figcaption></figure>
+            <figure><img src="assets/heads/walter/sheet_cavity.webp" width="360" height="360" alt="Cavity map, laid out flat" loading="lazy"><figcaption>T_Walter_Cavity.png</figcaption></figure>
+            <figure><img src="assets/heads/walter/sheet_roughness.webp" width="360" height="360" alt="Roughness map, laid out flat" loading="lazy"><figcaption>T_Walter_Roughness.png</figcaption></figure>
+            <figure><img src="assets/heads/walter/sheet_specular.webp" width="360" height="360" alt="Specular map, laid out flat" loading="lazy"><figcaption>T_Walter_Specular.png</figcaption></figure>
+            <figure><img src="assets/heads/walter/sheet_ao.webp" width="360" height="360" alt="Ambient occlusion map, laid out flat" loading="lazy"><figcaption>T_Walter_AO.png</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="heads" id="heads">
+      <div class="wrap">
+        <div class="head-row">
+          <h2>Three more heads, one photo each</h2>
+          <p class="body">Straight out of the app, with nothing sculpted or painted by hand. Hair and lashes are added in Unreal.</p>
+        </div>
+        <article class="project">
+          <div class="src"><img src="assets/heads/walter/photo.webp" width="400" height="480" alt="Source photo of Walter" loading="lazy"><h3>Walter</h3><p>Realistic mode. The wrinkles on his face were read from this one picture.</p></div>
+          <div class="row3">
+            <figure><img src="assets/heads/walter/clay_02.webp" width="720" height="720" alt="Walter, clay view" loading="lazy"><figcaption>Shape</figcaption></figure>
+            <figure><img src="assets/heads/walter/mesh_02.webp" width="960" height="960" alt="Walter, wireframe" loading="lazy"><figcaption>MetaHuman topology</figcaption></figure>
+            <figure><img src="assets/heads/walter/color_02.webp" width="960" height="960" alt="Walter, finished head" loading="lazy"><figcaption>With all maps</figcaption></figure>
+          </div>
+        </article>
+        <article class="project">
+          <div class="src"><img src="assets/heads/rocco/photo.webp" width="400" height="480" alt="Source photo of Rocco" loading="lazy"><h3>Rocco</h3><p>Stylised mode. Big ears, long nose, heavy jaw, on the same MetaHuman topology.</p></div>
+          <div class="row3">
+            <figure><img src="assets/heads/rocco/clay_02.webp" width="720" height="720" alt="Rocco, clay view" loading="lazy"><figcaption>Shape</figcaption></figure>
+            <figure><img src="assets/heads/rocco/mesh_02.webp" width="960" height="960" alt="Rocco, wireframe" loading="lazy"><figcaption>MetaHuman topology</figcaption></figure>
+            <figure><img src="assets/heads/rocco/color_02.webp" width="960" height="960" alt="Rocco, finished head" loading="lazy"><figcaption>With all maps</figcaption></figure>
+          </div>
+        </article>
+        <article class="project">
+          <div class="src"><img src="assets/heads/nico/photo.webp" width="400" height="480" alt="Source photo of Nico" loading="lazy"><h3>Nico</h3><p>Stylised mode. Clean planes and sharp features stay clean.</p></div>
+          <div class="row3">
+            <figure><img src="assets/heads/nico/clay_02.webp" width="720" height="720" alt="Nico, clay view" loading="lazy"><figcaption>Shape</figcaption></figure>
+            <figure><img src="assets/heads/nico/mesh_02.webp" width="960" height="960" alt="Nico, wireframe" loading="lazy"><figcaption>MetaHuman topology</figcaption></figure>
+            <figure><img src="assets/heads/nico/color_02.webp" width="960" height="960" alt="Nico, finished head" loading="lazy"><figcaption>With all maps</figcaption></figure>
+          </div>
+        </article>
+        <p class="note">All faces on this page are AI-generated characters, not real people. The heads are real exports from MetaFace Studio, rendered in Blender.</p>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="wrap">
+        <h2>From a photo to Unreal in minutes</h2>
       <figure class="appwin" aria-label="The MetaFace Studio window while it builds a head">
         <div class="win">
           <div class="titlebar">
@@ -87,12 +209,6 @@
         </div>
         <figcaption>A shortened replay: one portrait, the 478 face markers MetaFace finds on it, the build, and the finished head with its photo texture. In the app a real head takes about 1–5 minutes, depending on your processor.</figcaption>
       </figure>
-      </div>
-    </section>
-
-    <section class="how" id="how">
-      <div class="wrap">
-        <h2>Three moves from a photo to Unreal</h2>
         <ol class="flow">
           <li>
             <h3>Drop a portrait</h3>
@@ -147,6 +263,7 @@
               <tr><th scope="row">Graphics</th><td>Any DirectX 11 card</td><td>What Unreal Engine needs</td></tr>
               <tr><th scope="row">Disk</th><td>6 GB free</td><td>10 GB free on an SSD</td></tr>
               <tr><th scope="row">Unreal Engine</th><td colspan="2">5.6 or newer, with the free MetaHuman plugin</td></tr>
+              <tr><th scope="row">MetaHuman skins</th><td colspan="2">Optional and free, loaded from your own Unreal install. They add the scanned pores and the skin your photo does not show</td></tr>
               <tr><th scope="row">Internet</th><td colspan="2">For setup, and at least once every 14 days for the licence check</td></tr>
             </tbody>
           </table>
@@ -163,10 +280,12 @@
           <ul class="incl">
             <li>The MetaFace Studio installer for Windows</li>
             <li>A licence key for 2 PCs</li>
+            <li>All six skin maps, up to 4K</li>
+            <li>Realistic and stylised heads, as many as you like</li>
             <li>No subscription</li>
           </ul>
-          <span class="btn primary soon">Coming soon · $25</span>
-          <p class="note">Checkout and licence keys by Gumroad. Your key and download link will arrive by e-mail.</p>
+          <a class="btn primary" href="https://metaface2.gumroad.com/l/kaoqlx">Buy MetaFace Studio</a>
+          <p class="note">Checkout and licence keys by Gumroad. Your key and download link arrive by e-mail right after you pay.</p>
         </div>
       </div>
     </section>
@@ -222,15 +341,12 @@
   <footer class="foot">
     <div class="wrap foot-in">
       <p>© 2026 MetaFace Studio · <a href="mailto:metafacestudio@gmail.com">metafacestudio@gmail.com</a> · <a href="privacy.html">Privacy</a> · <a href="licence.html">Licence agreement</a> · <a href="#likeness">Consent and misuse</a></p>
-      <p class="fine">Photo engine: Google GNM (<a href="assets/GNM-LICENSE.txt">Apache 2.0</a>); the head on this page is GNM's average head model. Unreal Engine and MetaHuman are trademarks of Epic Games, Inc. MetaFace Studio is not affiliated with or endorsed by Epic Games. Typeface: Geist (SIL Open Font License).</p>
+      <p class="fine">Photo engine: Google GNM (<a href="assets/GNM-LICENSE.txt">Apache 2.0</a>); the head made of points in the replay is GNM's average head model. Unreal Engine and MetaHuman are trademarks of Epic Games, Inc. MetaFace Studio is not affiliated with or endorsed by Epic Games. Typeface: Geist (SIL Open Font License).</p>
     </div>
   </footer>
 
-  <script>
-    const open = () => { const d = document.querySelector(location.hash || "#none"); if (d && d.tagName === "DETAILS") d.open = true; };
-    addEventListener("hashchange", open); open();
-  </script>
   <script type="module">
+    import "./assets/site.js";
     import { startHead } from "./assets/head.js";
     startHead({
       canvas: document.getElementById("head"),
