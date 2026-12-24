@@ -250,6 +250,17 @@ section:not(.hero) { padding: clamp(88px, 10vw, 148px) 0; }
 
 /* the Unreal film */
 section.film { padding-bottom: 0; }
+section.tour { padding-bottom: 0; }
+.yt { position: absolute; inset: 0; display: block; color: #05070d; }
+.yt img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.yt:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.yt-go { position: absolute; left: 50%; top: 50%; width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 50%; background: #fff; display: grid; place-items: center; transition: background 0.2s var(--ease), transform 0.2s var(--ease); }
+.yt-go svg { margin-left: 4px; }
+@media (hover: hover) { .yt:hover .yt-go { background: #cfdcff; transform: scale(1.06); } }
+@media (max-width: 640px) { .yt-go { width: 64px; height: 64px; margin: -32px 0 0 -32px; } .yt-go svg { width: 22px; height: 22px; } }
+.yt-time { position: absolute; right: 16px; bottom: 16px; padding: 4px 10px; border-radius: 6px; background: rgba(5, 7, 13, 0.82); color: var(--text); font-size: 15px; font-variant-numeric: tabular-nums; }
+.screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-note { margin-top: 14px; color: var(--dim); font-size: 15px; }
 .screen { position: relative; margin: 56px 0 0; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0a0f1a; }
 .screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .play { position: absolute; right: 20px; bottom: 20px; color: #05070d; }
