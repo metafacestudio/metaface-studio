@@ -165,3 +165,11 @@ const nav = $(".nav");
 new IntersectionObserver(([e]) => nav.classList.toggle("off", !e.isIntersecting), { rootMargin: "-80px 0px 0px" }).observe($(".hero"));
 const openHash = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") d.open = true; };
 addEventListener("hashchange", openHash); openHash();
+/* arriving by a direct link: jump straight there, and once more when the pictures are in, unless the visitor has scrolled */
+const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+if (target) {
+  let moved = false;
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach((e) => addEventListener(e, () => { moved = true; }, { once: true, passive: true }));
+  const jump = () => { if (!moved) target.scrollIntoView({ behavior: "instant" }); };
+  jump(); addEventListener("load", () => setTimeout(jump, 60));
+}
