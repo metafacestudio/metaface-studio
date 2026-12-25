@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://metafacestudio.github.io/metaface-studio/">
   <link rel="icon" type="image/png" href="assets/icon-256.png">
   <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=2">
+  <link rel="stylesheet" href="assets/site.css?v=3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -264,7 +264,7 @@
         <ol class="flow">
           <li>
             <h3>Drop a portrait</h3>
-            <p>One front-facing photo is enough. Extra three-quarter angles improve depth and ears. Pick <em>Realistic</em> for a real person or <em>Stylised</em> for cartoon proportions.</p>
+            <p>One front-facing photo is enough. Extra three-quarter angles improve depth and ears; see <a href="#photo-guide">the photo guide</a>. Pick <em>Realistic</em> for a real person or <em>Stylised</em> for cartoon proportions.</p>
           </li>
           <li>
             <h3>Generate and correct</h3>
@@ -275,6 +275,42 @@
             <p>Export the files, or send the head into any Unreal Engine project you pick. MetaFace can run MetaHuman's Auto-Rig and build the character for you, with a MetaHuman skin of your choice.</p>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <section class="shoot" id="photo-guide">
+      <div class="wrap">
+        <div class="head-row">
+          <h2>Start with the right photo</h2>
+          <p class="body">One good front photo is enough. If you can, add one from each side, turned about 40°, so MetaFace can see more of the nose, jaw and ears.</p>
+        </div>
+        <div class="angles">
+          <figure><img src="assets/heads/zara/color_00.webp" width="960" height="960" loading="lazy" alt="Zara's head turned about 40° to one side, one ear fully visible"><figcaption><b>One side, about 40°</b>Optional</figcaption></figure>
+          <figure class="main"><img src="assets/heads/zara/color_08.webp" width="960" height="960" loading="lazy" alt="Zara's head from the front, level and looking straight ahead"><figcaption><b>Front</b>The photo that matters most. Add it first</figcaption></figure>
+          <figure><img src="assets/heads/zara/color_16.webp" width="960" height="960" loading="lazy" alt="Zara's head turned about 40° to the other side, the other ear fully visible"><figcaption><b>Other side, about 40°</b>Optional</figcaption></figure>
+        </div>
+        <div class="shoot-cols">
+          <div>
+            <h3>Taking the photo</h3>
+            <ul class="tips">
+              <li><b>Hold the camera at eye height</b>, about 1.5 m away, and zoom in a little. A close selfie makes the nose look bigger.</li>
+              <li><b>Keep the face relaxed</b>: mouth closed, eyes open, no smile.</li>
+              <li><b>Use soft, even light</b>, like facing a window. Avoid hard shadows and shine.</li>
+              <li><b>Show the forehead and both ears.</b> Tie hair back and take off glasses and hats.</li>
+              <li><b>Skip full side profiles and the back of the head.</b> MetaFace needs to find a face, so it usually can't use them.</li>
+            </ul>
+          </div>
+          <div class="fix">
+            <h3>Only have a photo that isn't straight?</h3>
+            <p class="body">Give it to ChatGPT or another image tool that can edit photos, together with this prompt. Then use the new picture in MetaFace.</p>
+            <div class="prompt">
+              <p id="prompt-text" tabindex="0">Edit this photo into a clean, front-facing head and shoulders portrait of the same person. Keep their identity exactly the same: same face shape, eyes, nose, lips, jaw, ears, skin tone, age, freckles, scars and marks. Do not beautify, slim or smooth the face. Head straight and level, looking directly into the camera, camera at eye height, no wide-angle distortion. Neutral, relaxed expression, mouth closed, eyes open. Hair pulled back so the forehead, hairline and both ears are fully visible. No glasses, hat, jewellery or added make-up. Soft, even light from the front, no hard shadows or shine. Plain light grey background. Whole head and neck in the frame, with space above. Sharp, natural skin detail, square image, high resolution.</p>
+              <button class="btn small" id="copy-prompt" type="button">Copy prompt</button>
+              <span class="copied" id="copied" role="status"></span>
+            </div>
+            <p class="note">An image tool redraws the face, so it can change the likeness. A real front photo is always better. These tools are separate from MetaFace, and most of them upload your photo to their own servers. Use only <a href="#likeness">photos you may use</a>.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -355,7 +391,7 @@
         </details>
         <details>
           <summary>Will the head look exactly like the photo?</summary>
-          <p>It gets close, but one photo cannot show the side or the back of a head, and hair and eyes are chosen in Unreal. A sharp front photo in even light with a neutral face works best; one or two photos turned about 40° make it more accurate.</p>
+          <p>It gets close, but one photo cannot show the side or the back of a head, and hair and eyes are chosen in Unreal. A sharp front photo in even light with a neutral face works best; one or two photos turned about 40° make it more accurate. See <a href="#photo-guide">the photo guide</a>.</p>
         </details>
         <details>
           <summary>Does it work with stylised or cartoon faces?</summary>
@@ -399,7 +435,7 @@
   </footer>
 
   <script type="module">
-    import "./assets/site.js";
+    import "./assets/site.js?v=3";
     import { startHead } from "./assets/head.js";
     startHead({
       canvas: document.getElementById("head"),

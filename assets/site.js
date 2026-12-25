@@ -149,6 +149,17 @@ open(-1);
 /* ---- before / after wipe ---- */
 $$(".wipe input").forEach((r) => r.addEventListener("input", () => r.parentElement.style.setProperty("--x", `${r.value}%`)));
 
+/* ---- copy the photo prompt; where the clipboard is blocked, select it so it can be copied by hand ---- */
+let copyTimer;
+$("#copy-prompt").addEventListener("click", async () => {
+  const p = $("#prompt-text"), out = $("#copied");
+  let ok = true;
+  try { await navigator.clipboard.writeText(p.textContent.trim()); } catch { getSelection().selectAllChildren(p); ok = document.execCommand("copy"); }
+  out.classList.toggle("manual", !ok);
+  out.textContent = ok ? "Copied" : "Selected, now copy it";
+  clearTimeout(copyTimer); copyTimer = setTimeout(() => { out.textContent = ""; }, 4000);
+});
+
 /* ---- header turns white once the sky is gone; links into the questions open them ---- */
 const nav = $(".nav");
 new IntersectionObserver(([e]) => nav.classList.toggle("off", !e.isIntersecting), { rootMargin: "-80px 0px 0px" }).observe($(".hero"));
