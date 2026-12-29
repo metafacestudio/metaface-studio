@@ -77,19 +77,19 @@ addEventListener("load", () => pick(0, "color").then(() => {
   if (!calm && ticket === 1 && !grab && frame === REST && scrollY < 200) glide(11, REST, 1900);
 }));
 
-/* ---- the YouTube video: nothing is loaded from YouTube until the visitor presses play ---- */
-$("#yt").addEventListener("click", (e) => {
+/* ---- the YouTube videos: nothing is loaded from YouTube until the visitor presses play ---- */
+$$("a.yt").forEach((a) => a.addEventListener("click", (e) => {
   if (e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
   const f = document.createElement("iframe");
-  f.src = "https://www.youtube-nocookie.com/embed/LmjQuSVlom0?autoplay=1&rel=0&playsinline=1";
-  f.title = "Turn One Photo Into a MetaHuman Head (Unreal Engine 5)";
+  f.src = `https://www.youtube-nocookie.com/embed/${new URL(a.href).searchParams.get("v")}?autoplay=1&rel=0&playsinline=1`;
+  f.title = a.dataset.title;
   f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
   f.referrerPolicy = "strict-origin-when-cross-origin";
   f.allowFullscreen = true;
-  e.currentTarget.replaceWith(f);
+  a.replaceWith(f);
   f.focus();
-});
+}));
 
 /* ---- film and morph clip: play while on screen, until the visitor pauses them ---- */
 const seen = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting: on }) => {
@@ -121,13 +121,6 @@ cast.forEach((b) => b.addEventListener("click", () => {
   const go = () => { reel.currentTime = +b.dataset.from + 0.02; reel.play().catch(() => {}); };
   if (reel.readyState) go(); else { reel.addEventListener("loadedmetadata", go, { once: true }); reel.load(); }
 }));
-
-/* ---- the cartoon film: loads and plays with sound only when asked ---- */
-$("#toon-play").addEventListener("click", (e) => {
-  const v = $("#toon-film"), b = e.currentTarget;
-  $(".toon .yt-time").remove(); b.remove();
-  v.controls = true; v.focus(); v.play().catch(() => {});
-});
 
 /* ---- six maps on one face: equal slices, the chosen one opens ---- */
 const slices = $("#slices"), layers = $$("img", slices), hits = $$("button", slices), rows = $$("#map-list li"), reset = $("#maps-reset");

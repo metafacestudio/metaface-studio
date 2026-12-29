@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://metafacestudio.github.io/metaface-studio/">
   <link rel="icon" type="image/png" href="assets/icon-256.png">
   <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=4">
+  <link rel="stylesheet" href="assets/site.css?v=5">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -80,7 +80,7 @@
           <p class="body">Three minutes in the real app: the photo goes in, the head is built and adjusted, and the finished character moves in Unreal Engine.</p>
         </div>
         <div class="screen">
-          <a class="yt" id="yt" href="https://www.youtube.com/watch?v=LmjQuSVlom0" aria-label="Play the video: Turn One Photo Into a MetaHuman Head, 3 minutes 9 seconds">
+          <a class="yt" href="https://www.youtube.com/watch?v=LmjQuSVlom0" data-title="Turn One Photo Into a MetaHuman Head (Unreal Engine 5)" aria-label="Play the video: Turn One Photo Into a MetaHuman Head, 3 minutes 9 seconds">
             <img src="assets/film/video-cover.webp" width="1672" height="941" alt="" loading="lazy">
             <span class="yt-go"><svg width="30" height="30" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2.2v13.6L15.5 9z"/></svg></span>
             <span class="yt-time">3:09</span>
@@ -251,10 +251,13 @@
         </div>
         <p class="note">Cartoon heads come out a little more human than the drawing, and very large eyes get smaller. You can push the shape further with the sliders in the app. The hair and clothes were added in Unreal. The characters are AI-made, not real people.</p>
         <div class="screen">
-          <video id="toon-film" poster="assets/toon/poster.webp" width="1280" height="720" playsinline preload="none" aria-label="Film: three cartoon pictures become MetaHumans, 1 minute 32 seconds"><source src="assets/toon/cast.mp4" type="video/mp4"></video>
-          <button class="yt-go" id="toon-play" aria-label="Play the cartoon film, 1 minute 32 seconds, with sound"><svg width="30" height="30" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2.2v13.6L15.5 9z"/></svg></button>
-          <span class="yt-time">1:32</span>
+          <a class="yt" href="https://www.youtube.com/watch?v=HACAnVw1z-w" data-title="I Turned 3 Cartoon Pictures Into MetaHumans" aria-label="Play the cartoon film, 1 minute 32 seconds">
+            <img src="assets/toon/poster.webp" width="1600" height="900" alt="" loading="lazy">
+            <span class="yt-go"><svg width="30" height="30" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2.2v13.6L15.5 9z"/></svg></span>
+            <span class="yt-time">1:32</span>
+          </a>
         </div>
+        <p class="yt-note">Plays from YouTube when you press play.</p>
       </div>
     </section>
 
@@ -473,7 +476,7 @@
   </footer>
 
   <script type="module">
-    import "./assets/site.js?v=5";
+    import "./assets/site.js?v=6";
     import { startHead } from "./assets/head.js";
     startHead({
       canvas: document.getElementById("head"),
