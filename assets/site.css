@@ -334,10 +334,11 @@ section.tour { padding-bottom: 0; }
 @media (max-width: 860px) {
   .age-text { position: static; width: auto; padding: 0; margin-bottom: 28px; }
   .age { display: flex; flex-direction: column; } .age-text { order: -1; }
-  .age-stage { aspect-ratio: 1; margin-inline: calc((100% - 100vw) / 2); border-radius: 0; }
+  .age-stage { aspect-ratio: 1; margin-inline: -32px; border-radius: 0; }
   .age-stage img { object-position: var(--face, 76%) 50%; }
 }
 @media (max-width: 640px) {
+  .age-stage { margin-inline: -18px; }
   .age-steps img { width: 52px; height: 52px; } .age-steps button { font-size: 0.86rem; padding-inline: 2px; }
   .worn-row { margin-inline: -18px; padding-inline: 18px; grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 18px; scrollbar-width: none; }
   .worn-row figure { scroll-snap-align: start; }
