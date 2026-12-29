@@ -149,6 +149,35 @@ open(-1);
 /* ---- before / after wipe ---- */
 $$(".wipe input").forEach((r) => r.addEventListener("input", () => r.parentElement.style.setProperty("--x", `${r.value}%`)));
 
+/* ---- the age slider: five Unreal renders, blended between the marks ---- */
+const age = $("#age"), ages = $$("#age-pics img"), ageBtns = $$(".age-steps button"), AGES = ["Younger", "As in the photo", "A little older", "Older", "Much older"];
+const showAge = () => {
+  const v = Number(age.value), i = Math.min(3, Math.floor(v)), t = Math.min(1, Math.max(0, (v - i - 0.25) / 0.5)), k = t * t * (3 - 2 * t);
+  ages.forEach((p, n) => { p.style.opacity = n === i ? 1 : n === i + 1 ? k : 0; });
+  age.style.setProperty("--p", v * 25 + "%");
+  age.setAttribute("aria-valuetext", AGES[Math.round(v)]);
+  ageBtns.forEach((b, n) => n === Math.round(v) ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+};
+age.addEventListener("input", showAge);
+age.addEventListener("keydown", (e) => {                       // one press = one step
+  const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+  if (d) { e.preventDefault(); age.value = Math.round(Number(age.value)) + d; showAge(); }
+});
+let ageRun = 0;
+const ageTo = (to) => {                                        // glide to an age; jump when less motion is wanted
+  const from = Number(age.value), t0 = performance.now(), run = ++ageRun, ms = calm ? 0 : 350 + 200 * Math.abs(to - from);
+  const step = (t) => {
+    if (run !== ageRun) return;
+    const p = ms ? Math.min(1, Math.max(0, (t - t0) / ms)) : 1;
+    age.value = from + (to - from) * (1 - (1 - p) ** 3); showAge();
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+ageBtns.forEach((b, n) => b.addEventListener("click", () => ageTo(n)));
+age.addEventListener("pointerdown", () => ageRun++);
+showAge();
+
 /* ---- copy the photo prompt; where the clipboard is blocked, select it so it can be copied by hand ---- */
 let copyTimer;
 $("#copy-prompt").addEventListener("click", async () => {

@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://metafacestudio.github.io/metaface-studio/">
   <link rel="icon" type="image/png" href="assets/icon-256.png">
   <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=5">
+  <link rel="stylesheet" href="assets/site.css?v=6">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -31,6 +31,7 @@
         <a href="#film">In Unreal</a>
         <a href="#maps">Skin maps</a>
         <a href="#heads">Heads</a>
+        <a href="#tools">Age and paint</a>
         <a href="#how">How it works</a>
         <a href="#requirements">Requirements</a>
         <a href="#faq">FAQ</a>
@@ -261,6 +262,68 @@
       </div>
     </section>
 
+    <section class="tools" id="tools">
+      <div class="wrap">
+        <div class="head-row">
+          <h2>Then make the face your own</h2>
+          <p class="body">Once the head is made, change its age and paint on its skin. It all goes to Unreal with the head. These tools are new in version 1.1.7.</p>
+        </div>
+
+        <div class="age">
+          <div class="age-stage" id="age-pics">
+            <img src="assets/tools/age-0.webp" width="2000" height="1000" alt="" loading="lazy">
+            <img src="assets/tools/age-1.webp" width="2000" height="1000" alt="Kofi in Unreal, at the age in his photo" loading="lazy" class="on">
+            <img src="assets/tools/age-2.webp" width="2000" height="1000" alt="" loading="lazy">
+            <img src="assets/tools/age-3.webp" width="2000" height="1000" alt="" loading="lazy">
+            <img src="assets/tools/age-4.webp" width="2000" height="1000" alt="" loading="lazy">
+          </div>
+          <div class="age-text">
+            <h3>Older or younger, with one slider</h3>
+            <p class="body">The shape changes as well as the skin. Cheeks sink, eyelids get heavier, lines appear and a dark beard turns grey.</p>
+          </div>
+          <div class="age-control">
+            <input type="range" id="age" min="0" max="4" step="0.01" value="1" aria-label="Kofi's age" aria-valuetext="As in the photo">
+            <div class="age-steps" role="group" aria-label="Jump to an age">
+              <button type="button"><img src="assets/tools/age-0-s.webp" width="160" height="160" alt="" loading="lazy">Younger</button>
+              <button type="button" aria-current="true"><img src="assets/tools/age-1-s.webp" width="160" height="160" alt="" loading="lazy">His photo</button>
+              <button type="button"><img src="assets/tools/age-2-s.webp" width="160" height="160" alt="" loading="lazy">A little older</button>
+              <button type="button"><img src="assets/tools/age-3-s.webp" width="160" height="160" alt="" loading="lazy">Older</button>
+              <button type="button"><img src="assets/tools/age-4-s.webp" width="160" height="160" alt="" loading="lazy">Much older</button>
+            </div>
+          </div>
+          <p class="note">One photo, five builds in Unreal. Slide back in the app and the age in the photo returns exactly.</p>
+        </div>
+
+        <div class="ink">
+          <h3>101 designs for the skin</h3>
+          <p class="body">Tattoos, face paint, scars, scales and more. Click the head to put one on, then change its size, colour and depth. You can also write your own words, or add your own picture.</p>
+          <picture>
+            <source media="(max-width: 640px)" srcset="assets/tools/designs-s.webp" width="1086" height="1086">
+            <img src="assets/tools/designs.webp" width="2178" height="540" alt="36 of the designs, among them a leaf vine, a rose, a compass, war stripes, a red hand, dragon scales, lava, stitches and freckles" loading="lazy">
+          </picture>
+        </div>
+
+        <div class="worn">
+          <h3>One look, on anyone</h3>
+          <p class="body">Save the paint, tattoos and scars of one head and put them on another. This look was painted on Elias, then worn by Rose and Kofi.</p>
+          <div class="worn-row">
+            <figure><img src="assets/tools/look-elias.webp" width="960" height="1200" alt="Elias in Unreal with red war stripes, a leaf vine on his cheek, a scar and the word fearless above his eyebrow" loading="lazy"><figcaption>Elias</figcaption></figure>
+            <figure><img src="assets/tools/look-rose.webp" width="960" height="1200" alt="Rose in Unreal with the same stripes, vine, scar and word" loading="lazy"><figcaption>Rose</figcaption></figure>
+            <figure><img src="assets/tools/look-kofi.webp" width="960" height="1200" alt="Kofi in Unreal with the same stripes, vine, scar and word" loading="lazy"><figcaption>Kofi</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="post">
+          <figure><img src="assets/tools/share.webp" width="1440" height="810" alt="A picture made by the app: Elias's photo on the left, his painted 3D head on the right" loading="lazy"></figure>
+          <div>
+            <h3>A picture ready to post</h3>
+            <p class="body">Share puts the photo beside the 3D head. Choose wide, square or tall, then save it or copy it.</p>
+          </div>
+        </div>
+        <p class="note">Hair and clothes were added in Unreal. We cleaned the photo shine on Kofi's skin and the hairline on Elias's forehead by hand. The people are AI-made, not real.</p>
+      </div>
+    </section>
+
     <section class="how" id="how">
       <div class="wrap">
         <h2>From a photo to Unreal in minutes</h2>
@@ -476,7 +539,7 @@
   </footer>
 
   <script type="module">
-    import "./assets/site.js?v=6";
+    import "./assets/site.js?v=7";
     import { startHead } from "./assets/head.js";
     startHead({
       canvas: document.getElementById("head"),
