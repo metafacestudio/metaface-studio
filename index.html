@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://metafacestudio.github.io/metaface-studio/">
   <link rel="icon" type="image/png" href="assets/icon-256.png">
   <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=3">
+  <link rel="stylesheet" href="assets/site.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -220,6 +220,44 @@
       </div>
     </section>
 
+    <section class="toon" id="cartoon">
+      <div class="wrap">
+        <div class="head-row">
+          <h2>Cartoon characters too</h2>
+          <p class="body">Choose <em>Stylised</em> before you generate, and a cartoon picture becomes a MetaHuman head. These three came from one picture each, with no slider changes.</p>
+        </div>
+        <div class="pairs">
+          <figure>
+            <div class="pair">
+              <div><img src="assets/toon/hero-picture.webp" width="640" height="960" alt="Cartoon picture of the Hero" loading="lazy"><span>Picture</span></div>
+              <div><img src="assets/toon/hero-unreal.webp" width="640" height="960" alt="The Hero as a MetaHuman in Unreal, with hair and clothes" loading="lazy"><span>In Unreal</span></div>
+            </div>
+            <figcaption><h3>Hero</h3><p>The wide jaw, big ears and heavy eyebrows carry over.</p></figcaption>
+          </figure>
+          <figure>
+            <div class="pair">
+              <div><img src="assets/toon/inventor-picture.webp" width="640" height="960" alt="Cartoon picture of the Inventor" loading="lazy"><span>Picture</span></div>
+              <div><img src="assets/toon/inventor-unreal.webp" width="640" height="960" alt="The Inventor as a MetaHuman in Unreal, with hair and clothes" loading="lazy"><span>In Unreal</span></div>
+            </div>
+            <figcaption><h3>Inventor</h3><p>Round cheeks, soft nose and the spots on her skin.</p></figcaption>
+          </figure>
+          <figure>
+            <div class="pair">
+              <div><img src="assets/toon/villain-picture.webp" width="640" height="960" alt="Cartoon picture of the Villain" loading="lazy"><span>Picture</span></div>
+              <div><img src="assets/toon/villain-unreal.webp" width="640" height="960" alt="The Villain as a MetaHuman in Unreal, with hair and clothes" loading="lazy"><span>In Unreal</span></div>
+            </div>
+            <figcaption><h3>Villain</h3><p>A long face and a sharp nose, already in a bad mood.</p></figcaption>
+          </figure>
+        </div>
+        <p class="note">Cartoon heads come out a little more human than the drawing, and very large eyes get smaller. You can push the shape further with the sliders in the app. The hair and clothes were added in Unreal. The characters are AI-made, not real people.</p>
+        <div class="screen">
+          <video id="toon-film" poster="assets/toon/poster.webp" width="1280" height="720" playsinline preload="none" aria-label="Film: three cartoon pictures become MetaHumans, 1 minute 32 seconds"><source src="assets/toon/cast.mp4" type="video/mp4"></video>
+          <button class="yt-go" id="toon-play" aria-label="Play the cartoon film, 1 minute 32 seconds, with sound"><svg width="30" height="30" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2.2v13.6L15.5 9z"/></svg></button>
+          <span class="yt-time">1:32</span>
+        </div>
+      </div>
+    </section>
+
     <section class="how" id="how">
       <div class="wrap">
         <h2>From a photo to Unreal in minutes</h2>
@@ -395,7 +433,7 @@
         </details>
         <details>
           <summary>Does it work with stylised or cartoon faces?</summary>
-          <p>Yes. Choose <em>Stylised</em> before you generate: proportions may go beyond the human range and the eyeballs scale with the eyes.</p>
+          <p>Yes. Choose <em>Stylised</em> before you generate: proportions may go beyond the human range and the eyeballs scale with the eyes. The result is a little more human than the drawing; <a href="#cartoon">see three examples</a>.</p>
         </details>
         <details>
           <summary>Can I use it on a new PC?</summary>
@@ -435,7 +473,7 @@
   </footer>
 
   <script type="module">
-    import "./assets/site.js?v=4";
+    import "./assets/site.js?v=5";
     import { startHead } from "./assets/head.js";
     startHead({
       canvas: document.getElementById("head"),

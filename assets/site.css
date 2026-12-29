@@ -293,6 +293,19 @@ section.tour { padding-bottom: 0; }
 
 /* how */
 .how h2 { max-width: 16ch; }
+
+/* cartoon characters */
+.pairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 56px; }
+.pairs figure { margin: 0; min-width: 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; border-radius: 14px; overflow: hidden; background: #10141d; }
+.pair div { position: relative; }
+.pair img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+.pair span { position: absolute; left: 10px; bottom: 10px; padding: 3px 10px; border-radius: 14px; background: rgba(5, 7, 13, 0.78); color: #fff; font-size: 0.82rem; font-weight: 560; }
+.pairs figcaption { margin-top: 16px; }
+.pairs figcaption p { color: var(--muted); margin-top: 4px; }
+.toon .yt-go { position: absolute; left: 50%; top: 80%; padding: 0; border: 0; color: #05070d; cursor: pointer; }
+@media (hover: hover) { .toon .yt-go:hover { background: #cfdcff; transform: scale(1.06); } }
+@media (max-width: 960px) { .pairs { grid-template-columns: minmax(0, 520px); gap: 40px; } }
 .flow { list-style: none; padding: 0; margin: 72px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
 .flow p { color: var(--muted); margin-top: 10px; }
 

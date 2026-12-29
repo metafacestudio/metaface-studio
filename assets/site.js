@@ -122,6 +122,13 @@ cast.forEach((b) => b.addEventListener("click", () => {
   if (reel.readyState) go(); else { reel.addEventListener("loadedmetadata", go, { once: true }); reel.load(); }
 }));
 
+/* ---- the cartoon film: loads and plays with sound only when asked ---- */
+$("#toon-play").addEventListener("click", (e) => {
+  const v = $("#toon-film"), b = e.currentTarget;
+  $(".toon .yt-time").remove(); b.remove();
+  v.controls = true; v.focus(); v.play().catch(() => {});
+});
+
 /* ---- six maps on one face: equal slices, the chosen one opens ---- */
 const slices = $("#slices"), layers = $$("img", slices), hits = $$("button", slices), rows = $$("#map-list li"), reset = $("#maps-reset");
 const K = layers.length, lines = layers.slice(1).map(() => slices.appendChild(document.createElement("i")));
